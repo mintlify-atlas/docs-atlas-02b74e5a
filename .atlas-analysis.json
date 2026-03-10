@@ -1,0 +1,144 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "DocSearch",
+  "projectDescription": "The easiest way to add search to your documentation with Algolia.",
+  "theme": "palm",
+  "primaryColor": "#c1c5e2",
+  "lightColor": "#747484",
+  "darkColor": "#575b77",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Installation",
+            "pages": [
+              "installation/javascript",
+              "installation/react",
+              "installation/docusaurus"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/how-it-works",
+              "concepts/indexing",
+              "concepts/ask-ai",
+              "concepts/styling"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/customization",
+              "guides/keyboard-shortcuts",
+              "guides/recent-searches",
+              "guides/theming",
+              "guides/analytics"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/multiple-indices",
+              "advanced/custom-components",
+              "advanced/transforming-items",
+              "advanced/search-parameters"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "JavaScript API",
+            "pages": [
+              "api/docsearch-js",
+              "api/docsearch-instance"
+            ]
+          },
+          {
+            "group": "React API",
+            "pages": [
+              "api/docsearch-react",
+              "api/docsearch-button",
+              "api/docsearch-modal",
+              "api/docsearch-sidepanel"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "api/configuration",
+              "api/translations",
+              "api/theme-options"
+            ]
+          },
+          {
+            "group": "Types",
+            "pages": [
+              "api/types/docsearch-props",
+              "api/types/docsearch-hit",
+              "api/types/ask-ai-config"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Integration",
+        "groups": [
+          {
+            "group": "Frameworks",
+            "pages": [
+              "integrations/docusaurus",
+              "integrations/vitepress",
+              "integrations/vanilla-js",
+              "integrations/custom-integration"
+            ]
+          },
+          {
+            "group": "Crawler",
+            "pages": [
+              "crawler/getting-started",
+              "crawler/configuration",
+              "crawler/apply"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Algolia-powered search for documentation sites",
+    "React and vanilla JavaScript implementations",
+    "Ask AI feature for intelligent conversational search",
+    "Modal and sidepanel search interfaces",
+    "Keyboard shortcuts and accessibility support",
+    "Recent and favorite searches",
+    "Multiple indices support",
+    "Customizable theming and styling",
+    "Docusaurus adapter for easy integration"
+  ],
+  "publicApiSurface": [
+    "docsearch()",
+    "DocSearch",
+    "DocSearchButton",
+    "DocSearchModal",
+    "Sidepanel",
+    "useDocSearchKeyboardEvents",
+    "useTheme",
+    "DocSearchProps",
+    "DocSearchInstance",
+    "DocSearchHit",
+    "DocSearchAskAi"
+  ]
+}
