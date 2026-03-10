@@ -1,80 +1,445 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Get DocSearch up and running in your documentation site in minutes
 ---
 
-## Get started in three steps
-
-Get your documentation site running locally and make your first customization.
-
-### Step 1: Set up your local environment
-
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+Get DocSearch integrated into your documentation site in just a few minutes. This guide will walk you through installing DocSearch and implementing search for both JavaScript and React applications.
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+Don't have your Algolia credentials yet? [Apply to DocSearch](https://docsearch.algolia.com/apply) to get free access for your open-source documentation.
 </Note>
+
+## What You'll Need
+
+Before you begin, you'll need:
+
+- An Algolia Application ID (`appId`)
+- An Algolia Search-Only API Key (`apiKey`)
+- Your DocSearch Index Name (`indexName`)
+
+If you're using the free DocSearch program, you'll receive these credentials after your application is approved.
+
+## Choose Your Implementation
+
+DocSearch is available as both a vanilla JavaScript package and a React component. Choose the implementation that matches your documentation framework:
+
+<CardGroup cols={2}>
+  <Card title="JavaScript" icon="js" href="#javascript-implementation">
+    For vanilla JavaScript, HTML sites, or any framework
+  </Card>
+  <Card title="React" icon="react" href="#react-implementation">
+    For React, Next.js, Gatsby, or React-based frameworks
+  </Card>
+</CardGroup>
+
+## JavaScript Implementation
+
+### Installation
+
+Install the JavaScript package using your preferred package manager:
+
+<CodeGroup>
+```bash npm
+npm install @docsearch/js@4
+```
+
+```bash yarn
+yarn add @docsearch/js@4
+```
+
+```bash pnpm
+pnpm add @docsearch/js@4
+```
+</CodeGroup>
+
+Alternatively, you can use the CDN version without a package manager:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@4"></script>
+```
+
+### Add a Container
+
+Add a container element to your HTML where DocSearch will render:
+
+```html index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Documentation</title>
+</head>
+<body>
+  <header>
+    <!-- DocSearch will render here -->
+    <div id="docsearch"></div>
+  </header>
+
+  <main>
+    <!-- Your documentation content -->
+  </main>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
+```
+
+<Warning>
+Use a container element like `<div>`, **not** an `<input>`. DocSearch generates a fully accessible search box for you.
+</Warning>
+
+### Initialize DocSearch
+
+Import and initialize DocSearch with your credentials:
+
+```javascript main.js
+import docsearch from '@docsearch/js';
+import '@docsearch/css';
+
+const instance = docsearch({
+  container: '#docsearch',
+  appId: 'YOUR_APP_ID',
+  indexName: 'YOUR_INDEX_NAME',
+  apiKey: 'YOUR_SEARCH_API_KEY',
+});
+```
+
+### Programmatic Control
+
+The `docsearch()` function returns an instance with methods for programmatic control:
+
+```javascript
+// Open the search modal
+instance.open();
+
+// Close the search modal
+instance.close();
+
+// Check if modal is open
+console.log(instance.isOpen); // true or false
+
+// Check if instance is ready
+console.log(instance.isReady); // true or false
+
+// Clean up when done
+instance.destroy();
+```
+
+### Complete Example
+
+Here's a complete working example:
+
+```javascript
+import docsearch from '@docsearch/js';
+import '@docsearch/css';
+
+const docsearchInstance = docsearch({
+  container: '#docsearch',
+  appId: 'PMZUYBQDAK',
+  indexName: 'docsearch',
+  apiKey: '24b09689d5b4223813d9b8e48563c8f6',
+  
+  // Optional: Customize placeholder
+  placeholder: 'Search documentation...',
+  
+  // Optional: Lifecycle callbacks
+  onReady: () => {
+    console.log('DocSearch is ready!');
+  },
+  onOpen: () => {
+    console.log('Search modal opened');
+  },
+  onClose: () => {
+    console.log('Search modal closed');
+  },
+});
+
+// Expose for debugging
+window.docsearch = docsearchInstance;
+```
+
+## React Implementation
+
+### Installation
+
+Install the React package using your preferred package manager:
+
+<CodeGroup>
+```bash npm
+npm install @docsearch/react@4
+```
+
+```bash yarn
+yarn add @docsearch/react@4
+```
+
+```bash pnpm
+pnpm add @docsearch/react@4
+```
+</CodeGroup>
+
+Alternatively, use the CDN version:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/react@4"></script>
+```
+
+### Basic Usage
+
+Import the `DocSearch` component and render it in your application:
+
+```jsx App.jsx
+import { DocSearch } from '@docsearch/react';
+import '@docsearch/css';
+
+function App() {
+  return (
+    <div>
+      <header>
+        <DocSearch
+          appId="YOUR_APP_ID"
+          indexName="YOUR_INDEX_NAME"
+          apiKey="YOUR_SEARCH_API_KEY"
+        />
+      </header>
+      
+      <main>
+        {/* Your documentation content */}
+      </main>
+    </div>
+  );
+}
+
+export default App;
+```
+
+### TypeScript Support
+
+DocSearch has full TypeScript support with type definitions included:
+
+```tsx App.tsx
+import { DocSearch } from '@docsearch/react';
+import type { DocSearchProps } from '@docsearch/react';
+import '@docsearch/css';
+import type { JSX } from 'react';
+
+function App(): JSX.Element {
+  return (
+    <DocSearch
+      appId="YOUR_APP_ID"
+      indexName="YOUR_INDEX_NAME"
+      apiKey="YOUR_SEARCH_API_KEY"
+    />
+  );
+}
+
+export default App;
+```
+
+### Using a Ref
+
+Access the DocSearch instance programmatically using a ref:
+
+```jsx
+import { DocSearch } from '@docsearch/react';
+import { useRef } from 'react';
+import '@docsearch/css';
+
+function App() {
+  const docSearchRef = useRef(null);
+
+  const handleOpenSearch = () => {
+    // Programmatically open the search modal
+    docSearchRef.current?.open();
+  };
+
+  return (
+    <div>
+      <button onClick={handleOpenSearch}>
+        Open Search
+      </button>
+      
+      <DocSearch
+        ref={docSearchRef}
+        appId="YOUR_APP_ID"
+        indexName="YOUR_INDEX_NAME"
+        apiKey="YOUR_SEARCH_API_KEY"
+      />
+    </div>
+  );
+}
+```
+
+### Complete Example
+
+Here's a complete React example with customization:
+
+```jsx
+import { DocSearch } from '@docsearch/react';
+import '@docsearch/css';
+
+function App() {
+  return (
+    <DocSearch
+      appId="PMZUYBQDAK"
+      indexName="docsearch"
+      apiKey="24b09689d5b4223813d9b8e48563c8f6"
+      
+      // Customize button text
+      translations={{
+        button: {
+          buttonText: 'Search docs',
+          buttonAriaLabel: 'Search documentation',
+        },
+      }}
+      
+      // Enable Algolia Insights
+      insights={true}
+      
+      // Customize placeholder
+      placeholder="Search documentation..."
+      
+      // Limit results per group
+      maxResultsPerGroup={5}
+    />
+  );
+}
+
+export default App;
+```
+
+## Verify It's Working
+
+After implementing DocSearch, you should see:
+
+<Steps>
+  <Step title="Search Button Appears">
+    A search button with the text "Search" (or your custom text) and keyboard shortcut hint (Ctrl+K or ⌘K) appears in your application.
+  </Step>
+  
+  <Step title="Modal Opens on Click">
+    Clicking the search button or pressing Ctrl+K (⌘K on Mac) opens the search modal.
+  </Step>
+  
+  <Step title="Search Returns Results">
+    Typing a query returns relevant results from your documentation index.
+  </Step>
+  
+  <Step title="Navigation Works">
+    Clicking a result navigates to the corresponding documentation page.
+  </Step>
+</Steps>
+
+<Note>
+If you're not seeing results, verify that:
+- Your credentials are correct
+- Your index has been crawled and contains documents
+- Your API key has search permissions for the index
+</Note>
+
+## Import Styles
+
+Both implementations require importing the CSS styles. DocSearch provides styles as a separate package:
+
+```javascript
+import '@docsearch/css';
+```
+
+The styles include:
+- Search button styling
+- Modal and overlay styling  
+- Result list styling
+- Responsive design for mobile devices
+- Dark mode support (automatic based on system preferences)
+
+## Keyboard Shortcuts
+
+DocSearch comes with built-in keyboard shortcuts:
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+K` / `⌘K` | Open search modal |
+| `/` | Open search modal |
+| `Esc` | Close search modal |
+| `↑` / `↓` | Navigate results |
+| `Enter` | Go to selected result |
+| `Tab` | Navigate to next section |
+| `Shift+Tab` | Navigate to previous section |
+
+You can customize which shortcuts are enabled:
+
+```javascript
+docsearch({
+  container: '#docsearch',
+  appId: 'YOUR_APP_ID',
+  indexName: 'YOUR_INDEX_NAME',
+  apiKey: 'YOUR_SEARCH_API_KEY',
+  keyboardShortcuts: {
+    'Ctrl/Cmd+K': true,  // Enable Ctrl/Cmd+K
+    '/': false,           // Disable / shortcut
+  },
+});
+```
+
+## Next Steps
+
+Now that you have DocSearch working, explore these features:
+
+<CardGroup cols={2}>
+  <Card title="Styling" icon="palette" href="/concepts/styling">
+    Customize colors, fonts, and layout to match your brand
+  </Card>
+  
+  <Card title="API Reference" icon="code" href="/api/docsearch-react">
+    Explore all configuration options and methods
+  </Card>
+  
+  <Card title="Advanced Features" icon="rocket" href="/advanced/custom-components">
+    Learn about transformItems, custom components, and more
+  </Card>
+  
+  <Card title="Ask AI" icon="stars" href="/concepts/ask-ai">
+    Enable AI-powered conversational search
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+### Search button not appearing
+
+Make sure you've:
+1. Imported the CSS: `import '@docsearch/css';`
+2. Provided a valid container selector
+3. Called `docsearch()` after the DOM is ready
+
+### No search results
+
+Check that:
+1. Your Algolia credentials are correct
+2. The index name matches your DocSearch index
+3. Your index has been crawled and populated
+4. Your API key has search permissions
+
+### Styles not loading
+
+Ensure:
+1. You've imported `@docsearch/css` in your entry file
+2. Your bundler is configured to handle CSS imports
+3. The CSS is loaded before rendering the component
+
+### TypeScript errors
+
+DocSearch includes TypeScript definitions. Make sure:
+1. You're using `@docsearch/react@4` or `@docsearch/js@4`
+2. Your `tsconfig.json` includes the node_modules directory
+3. You're importing types correctly: `import type { DocSearchProps } from '@docsearch/react';`
+
+## Get Help
+
+If you need assistance:
+
+- Check the [API Reference](/api/docsearch-react) for detailed documentation
+- Browse [examples on GitHub](https://github.com/algolia/docsearch/tree/main/examples)
+- Visit the [DocSearch website](https://docsearch.algolia.com)
+- Join the [Algolia Community](https://www.algolia.com/developers/community/)
