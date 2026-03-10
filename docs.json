@@ -80,7 +80,8 @@
             "group": "JavaScript API",
             "pages": [
               "api/docsearch-js",
-              "api/docsearch-instance"
+              "api/docsearch-instance",
+              "api/sidepanel-js"
             ]
           },
           {
